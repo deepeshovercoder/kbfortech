@@ -1,0 +1,344 @@
+// company-overview.component.scss
+// ─────────────────────────────────────────────
+// TOKENS
+// ─────────────────────────────────────────────
+$bg:          #040F1A;
+$bg-surface:  #071828;
+$bg-card:     rgba(8, 22, 38, 0.80);
+
+$cyan:        #00D4FF;
+$cyan-dim:    rgba(0, 212, 255, 0.10);
+$cyan-glow:   rgba(0, 212, 255, 0.22);
+$amber:       #F5A623;
+$amber-dim:   rgba(245, 166, 35, 0.10);
+$green:       #22C55E;
+$green-dim:   rgba(34, 197, 94, 0.10);
+
+$text-1:      #E8F4FD;
+$text-2:      #7FA8C4;
+$text-3:      #3D6480;
+
+$border:      rgba(0, 212, 255, 0.09);
+$border-hi:   rgba(0, 212, 255, 0.24);
+
+$font-sans:   'Space Grotesk', 'Inter', system-ui, sans-serif;
+$font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+
+// ─────────────────────────────────────────────
+// KEYFRAMES
+// ─────────────────────────────────────────────
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(22px, -15px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+// ─────────────────────────────────────────────
+// HOST
+// ─────────────────────────────────────────────
+:host { display: block; }
+
+// ─────────────────────────────────────────────
+// SECTION
+// ─────────────────────────────────────────────
+.overview {
+  position: relative;
+  background: $bg;
+  padding: 60px 0 60px;
+  overflow: hidden;
+  font-family: $font-sans;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $border-hi, transparent);
+  }
+}
+
+.overview__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+
+  &--1 {
+    width: 460px; height: 460px;
+    background: rgba(0, 212, 255, 0.045);
+    top: -80px; left: -60px;
+    animation: orbDrift 16s ease-in-out infinite;
+  }
+
+  &--2 {
+    width: 360px; height: 360px;
+    background: rgba(245, 166, 35, 0.035);
+    bottom: -60px; right: -60px;
+    animation: orbDrift 20s ease-in-out infinite reverse;
+  }
+}
+
+// ─────────────────────────────────────────────
+// CONTAINER
+// ─────────────────────────────────────────────
+.overview__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 80px;
+  align-items: start;
+}
+
+// ─────────────────────────────────────────────
+// LEFT
+// ─────────────────────────────────────────────
+.overview__left {}
+
+.overview__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid $border-hi;
+  background: $cyan-dim;
+  font-family: $font-mono;
+  font-size: 10.5px;
+  color: $cyan;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+
+  &-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: $cyan;
+    animation: blink 2s ease-in-out infinite;
+  }
+}
+
+.overview__headline {
+  font-family: $font-sans;
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $text-1;
+  margin: 0 0 24px;
+
+  &-accent {
+    color: $cyan;
+    display: block;
+  }
+}
+
+.overview__body {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: $text-2;
+  margin: 0 0 16px;
+}
+
+// ── Highlights
+.overview__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.ovhl {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 11px;
+  border: 1px solid $border;
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.2s, background 0.2s;
+
+  &:hover {
+    border-color: $border-hi;
+    background: $cyan-dim;
+  }
+
+  &__icon {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    border: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+
+    &--cyan  { color: $cyan;  background: $cyan-dim; }
+    &--amber { color: $amber; background: $amber-dim; }
+    &--green { color: $green; background: $green-dim; }
+  }
+
+  &:hover .ovhl__icon--cyan  { border-color: rgba(0,212,255,0.3); }
+  &:hover .ovhl__icon--amber { border-color: rgba(245,166,35,0.3); }
+  &:hover .ovhl__icon--green { border-color: rgba(34,197,94,0.3); }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  &__title {
+    font-family: $font-sans;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: $text-1;
+    line-height: 1.2;
+  }
+
+  &__desc {
+    font-size: 12px;
+    color: $text-3;
+    line-height: 1.5;
+  }
+}
+
+// ─────────────────────────────────────────────
+// RIGHT
+// ─────────────────────────────────────────────
+.overview__right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ── Why card
+.ov-card {
+  padding: 26px 24px;
+  border-radius: 14px;
+  border: 1px solid $border-hi;
+  background: $bg-card;
+  backdrop-filter: blur(16px);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid $border;
+  }
+
+  &__title {
+    font-family: $font-sans;
+    font-size: 15px;
+    font-weight: 700;
+    color: $text-1;
+    margin: 0;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: $text-2;
+      line-height: 1.4;
+    }
+  }
+
+  &__check {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    background: $cyan-dim;
+    border: 1px solid rgba(0,212,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+}
+
+// ── Stats 2×2
+.ov-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.ov-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 22px 16px;
+  border-radius: 12px;
+  border: 1px solid $border;
+  background: $bg-card;
+  backdrop-filter: blur(14px);
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+
+  &:hover {
+    border-color: $border-hi;
+    .ov-stat__num { color: $cyan; }
+  }
+
+  &__num {
+    font-family: $font-sans;
+    font-size: 26px;
+    font-weight: 800;
+    color: $text-1;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  &__label {
+    font-family: $font-mono;
+    font-size: 10px;
+    color: $text-3;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+}
+
+// ─────────────────────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────────────────────
+@media (max-width: 1024px) {
+  .overview__container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .overview { padding: 80px 0 90px; }
+  .overview__container { padding: 0 20px; }
+  .ov-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+// ─────────────────────────────────────────────
+// REDUCED MOTION
+// ─────────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .overview__orb { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}

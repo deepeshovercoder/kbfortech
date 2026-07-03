@@ -1,0 +1,405 @@
+// process.component.scss
+// ─────────────────────────────────────────────
+// TOKENS
+// ─────────────────────────────────────────────
+$bg:          #071828;   // same as why-choose — alternates nicely
+$bg-card:     rgba(8, 24, 40, 0.80);
+
+$cyan:        #00D4FF;
+$cyan-dim:    rgba(0, 212, 255, 0.10);
+$cyan-glow:   rgba(0, 212, 255, 0.25);
+$amber:       #F5A623;
+$amber-dim:   rgba(245, 166, 35, 0.10);
+$green:       #22C55E;
+$green-dim:   rgba(34, 197, 94, 0.10);
+
+$text-1:      #E8F4FD;
+$text-2:      #7FA8C4;
+$text-3:      #3D6480;
+
+$border:      rgba(0, 212, 255, 0.09);
+$border-hi:   rgba(0, 212, 255, 0.24);
+
+$font-sans:   'Space Grotesk', 'Inter', system-ui, sans-serif;
+$font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+
+// ─────────────────────────────────────────────
+// KEYFRAMES
+// ─────────────────────────────────────────────
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(18px, -14px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineFill {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes nodeRing {
+  0%   { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+// ─────────────────────────────────────────────
+// HOST
+// ─────────────────────────────────────────────
+:host { display: block; }
+
+// ─────────────────────────────────────────────
+// SECTION
+// ─────────────────────────────────────────────
+.process {
+  position: relative;
+  background: $bg;
+  padding: 50px 0 80px;
+  overflow: hidden;
+  font-family: $font-sans;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $border-hi, transparent);
+  }
+}
+
+.process__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+
+  &--1 {
+    width: 420px; height: 420px;
+    background: rgba(0, 212, 255, 0.04);
+    top: -60px; left: -60px;
+    animation: orbDrift 18s ease-in-out infinite;
+  }
+
+  &--2 {
+    width: 340px; height: 340px;
+    background: rgba(34, 197, 94, 0.03);
+    bottom: -40px; right: -40px;
+    animation: orbDrift 22s ease-in-out infinite reverse;
+  }
+}
+
+// ─────────────────────────────────────────────
+// CONTAINER
+// ─────────────────────────────────────────────
+.process__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+// ─────────────────────────────────────────────
+// HEADER
+// ─────────────────────────────────────────────
+.process__header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 72px;
+}
+
+.process__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid $border-hi;
+  background: $cyan-dim;
+  font-family: $font-mono;
+  font-size: 10.5px;
+  color: $cyan;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+
+  &-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: $cyan;
+    animation: blink 2s ease-in-out infinite;
+  }
+}
+
+.process__headline {
+  font-family: $font-sans;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: $text-1;
+  margin: 0 0 18px;
+
+  &-accent {
+    display: block;
+    color: $cyan;
+  }
+}
+
+.process__sub {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: $text-2;
+  margin: 0;
+}
+
+// ─────────────────────────────────────────────
+// STEPS LAYOUT
+// ─────────────────────────────────────────────
+.process__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+
+// Horizontal connecting line
+.process__line {
+  position: absolute;
+  top: 36px;                   // vertically centred on the node circle
+  left: calc(10% + 1px);      // starts at first node centre
+  right: calc(10% + 1px);     // ends at last node centre
+  height: 1px;
+  background: $border;
+  z-index: 0;
+  overflow: hidden;
+
+  &-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $cyan, $amber, $green);
+    animation: lineFill 1.8s ease 0.4s both;
+  }
+}
+
+// ─────────────────────────────────────────────
+// SINGLE STEP
+// ─────────────────────────────────────────────
+.process__step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+  opacity: 0;
+  animation: stepIn 0.5s ease forwards;
+
+  @for $i from 1 through 5 {
+    &:nth-child(#{$i + 1}) {  // +1 because .process__line is child 1
+      animation-delay: #{$i * 0.12}s;
+    }
+  }
+}
+
+// ── Node
+.step__node {
+  position: relative;
+  width: 72px; height: 72px;
+  margin-bottom: 28px;
+  flex-shrink: 0;
+
+  // Pulsing ring
+  &-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    opacity: 0;
+    animation: nodeRing 2.5s ease-out infinite;
+  }
+
+  // Inner circle
+  &-core {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 1px solid $border-hi;
+    background: rgba(8, 24, 40, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: border-color 0.22s, background 0.22s, transform 0.22s;
+  }
+
+  &--cyan {
+    color: $cyan;
+    .step__node-ring { animation-delay: 0s; }
+    .step__node-core { color: $cyan; }
+  }
+
+  &--amber {
+    color: $amber;
+    .step__node-ring { animation-delay: 0.8s; }
+    .step__node-core { color: $amber; }
+  }
+
+  &--green {
+    color: $green;
+    .step__node-ring { animation-delay: 1.6s; }
+    .step__node-core { color: $green; }
+  }
+
+  .process__step:hover & {
+    .step__node-ring { opacity: 0.5; }
+
+    &--cyan  .step__node-core { background: $cyan-dim; border-color: rgba(0,212,255,0.4); transform: scale(1.08); }
+    &--amber .step__node-core { background: $amber-dim; border-color: rgba(245,166,35,0.4); transform: scale(1.08); }
+    &--green .step__node-core { background: $green-dim; border-color: rgba(34,197,94,0.4); transform: scale(1.08); }
+  }
+}
+
+// Step number badge
+.step__num {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: $bg;
+  border: 1px solid $border-hi;
+  font-family: $font-mono;
+  font-size: 9px;
+  font-weight: 700;
+  color: $text-3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  letter-spacing: 0.02em;
+}
+
+// ── Card
+.step__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 16px;
+  border-radius: 12px;
+  border: 1px solid $border;
+  background: $bg-card;
+  backdrop-filter: blur(14px);
+  transition: border-color 0.22s, background 0.22s, transform 0.22s;
+  text-align: center;
+  flex: 1;
+
+  .process__step:hover & {
+    border-color: $border-hi;
+    background: rgba(10, 28, 46, 0.92);
+    transform: translateY(-4px);
+  }
+}
+
+.step__title {
+  font-family: $font-sans;
+  font-size: 15px;
+  font-weight: 700;
+  color: $text-1;
+  line-height: 1.2;
+  margin: 0;
+  transition: color 0.2s;
+
+  .process__step:has(.step__node--cyan):hover  & { color: $cyan; }
+  .process__step:has(.step__node--amber):hover & { color: $amber; }
+  .process__step:has(.step__node--green):hover & { color: $green; }
+}
+
+.step__desc {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: $text-2;
+  margin: 0;
+}
+
+.step__meta {
+  font-family: $font-mono;
+  font-size: 10px;
+  color: $text-3;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  padding-top: 4px;
+  border-top: 1px solid $border;
+}
+
+// ─────────────────────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────────────────────
+@media (max-width: 1100px) {
+  .process__steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .process__line { display: none; }
+
+  .process__step {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 0 24px;
+    border-left: 1px solid $border;
+    margin-left: 36px;
+    padding-left: 28px;
+
+    // Vertical line connector
+    &:last-child { border-left-color: transparent; }
+  }
+
+  .step__node {
+    position: absolute;
+    left: -36px;
+    margin-bottom: 0;
+    width: 62px; height: 62px;
+  }
+
+  .step__card {
+    text-align: left;
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .process { padding: 80px 0 90px; }
+  .process__container { padding: 0 20px; }
+  .process__header { margin-bottom: 48px; }
+
+  .process__step {
+    margin-left: 30px;
+    padding-left: 22px;
+  }
+
+  .step__node {
+    left: -30px;
+    width: 52px; height: 52px;
+  }
+}
+
+// ─────────────────────────────────────────────
+// REDUCED MOTION
+// ─────────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .process__step { animation: none; opacity: 1; }
+  .process__line-fill { animation: none; width: 100%; }
+  .step__node-ring { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}

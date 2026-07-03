@@ -1,0 +1,186 @@
+<!-- navbar.component.html -->
+<header
+  class="navbar"
+  [class.navbar--scrolled]="isScrolled"
+  [class.navbar--hidden]="isHidden"
+  #navbarEl>
+
+  <!-- Main nav bar -->
+  <div class="navbar__main">
+    <div class="navbar__container">
+
+      <!-- Logo -->
+      <a routerLink="/" class="navbar__logo" aria-label="KB ForTech Home">
+        <div class="logo__icon">
+          <img
+            src="/assets/images/logo1.jpeg"
+            alt="KB ForTech LLP Logo"
+            class="logo__image"
+          />
+        </div>
+        <div class="logo__text">
+          <span class="logo__sub">Digital Forensics · <br> Cyber Security</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
+
+        <a routerLink="/"
+           routerLinkActive="nav__link--active"
+           [routerLinkActiveOptions]="{exact:true}"
+           class="nav__link"
+           (mouseenter)="onLinkHover($event)"
+           (mouseleave)="onLinkLeave($event)">
+          <span class="nav__index">01</span>
+          <span class="nav__label">Home</span>
+          <span class="nav__underline"></span>
+        </a>
+
+        <a routerLink="/about"
+           routerLinkActive="nav__link--active"
+           class="nav__link"
+           (mouseenter)="onLinkHover($event)"
+           (mouseleave)="onLinkLeave($event)">
+          <span class="nav__index">02</span>
+          <span class="nav__label">About</span>
+          <span class="nav__underline"></span>
+        </a>
+
+        <!-- Services with dropdown -->
+        <div class="nav__dropdown-wrap"
+             (mouseenter)="openDropdown()"
+             (mouseleave)="closeDropdown()">
+          <a routerLink="/services"
+             routerLinkActive="nav__link--active"
+             class="nav__link">
+            <span class="nav__index">03</span>
+            <span class="nav__label">Services</span>
+            <span class="nav__underline"></span>
+          </a>
+        </div>
+
+        <a routerLink="/digital-forensics"
+           routerLinkActive="nav__link--active"
+           class="nav__link"
+           (mouseenter)="onLinkHover($event)"
+           (mouseleave)="onLinkLeave($event)">
+          <span class="nav__index">04</span>
+          <span class="nav__label">Digital Forensics</span>
+          <span class="nav__underline"></span>
+        </a>
+
+        <a routerLink="/leas-support"
+           routerLinkActive="nav__link--active"
+           class="nav__link"
+           (mouseenter)="onLinkHover($event)"
+           (mouseleave)="onLinkLeave($event)">
+          <span class="nav__index">05</span>
+          <span class="nav__label">LEAs Support</span>
+          <span class="nav__underline"></span>
+        </a>
+
+        <a routerLink="/contact"
+           routerLinkActive="nav__link--active"
+           class="nav__link"
+           (mouseenter)="onLinkHover($event)"
+           (mouseleave)="onLinkLeave($event)">
+          <span class="nav__index">06</span>
+          <span class="nav__label">Contact</span>
+          <span class="nav__underline"></span>
+        </a>
+
+      </nav>
+
+      <!-- Right: CTA + Hamburger -->
+      <div class="navbar__right">
+
+        <a class="navbar__cta" href="tel:+919654863839" aria-label="Call KB ForTech">
+          <span class="cta__radar"></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <span class="cta__text">+91 96548 63839</span>
+        </a>
+
+        <!-- Hamburger -->
+        <button class="navbar__hamburger"
+                [class.navbar__hamburger--open]="mobileMenuOpen"
+                (click)="toggleMobileMenu()"
+                aria-label="Toggle navigation"
+                [attr.aria-expanded]="mobileMenuOpen">
+          <span class="ham__bar ham__bar--1"></span>
+          <span class="ham__bar ham__bar--2"></span>
+          <span class="ham__bar ham__bar--3"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="navbar__mobile-drawer"
+       [class.navbar__mobile-drawer--open]="mobileMenuOpen"
+       role="dialog"
+       aria-label="Mobile navigation">
+
+    <nav class="mobile-nav">
+      <a routerLink="/" class="mobile-nav__link" (click)="toggleMobileMenu()">
+        <span class="mobile-nav__num">01</span>
+        <span class="mobile-nav__label">Home</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a routerLink="/about" class="mobile-nav__link" (click)="toggleMobileMenu()">
+        <span class="mobile-nav__num">02</span>
+        <span class="mobile-nav__label">About</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a routerLink="/services" class="mobile-nav__link" (click)="toggleMobileMenu()">
+        <span class="mobile-nav__num">03</span>
+        <span class="mobile-nav__label">Services</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a routerLink="/digital-forensics" class="mobile-nav__link" (click)="toggleMobileMenu()">
+        <span class="mobile-nav__num">04</span>
+        <span class="mobile-nav__label">Digital Forensics</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a routerLink="/leas-support" class="mobile-nav__link" (click)="toggleMobileMenu()">
+        <span class="mobile-nav__num">05</span>
+        <span class="mobile-nav__label">LEAs Support</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a routerLink="/contact" class="mobile-nav__link" (click)="toggleMobileMenu()">
+        <span class="mobile-nav__num">06</span>
+        <span class="mobile-nav__label">Contact</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+
+      <a href="tel:+919654863839" class="mobile-nav__cta" (click)="toggleMobileMenu()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        +91 96548 63839
+      </a>
+    </nav>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="navbar__backdrop"
+       [class.navbar__backdrop--visible]="mobileMenuOpen || dropdownOpen"
+       (click)="closeAll()">
+  </div>
+
+</header>

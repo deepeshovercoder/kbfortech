@@ -1,0 +1,306 @@
+<!-- digital-forensics.component.html -->
+
+<!-- ── HERO -->
+<section class="df-hero">
+  <div class="df-hero__grid"></div>
+  <div class="df-hero__scan"></div>
+  <div class="df-hero__orb df-hero__orb--1"></div>
+  <div class="df-hero__orb df-hero__orb--2"></div>
+
+  <div class="df__container">
+    <div class="df-hero__inner">
+      <span class="df-tag"><span class="df-tag__dot"></span>Digital Forensics & Investigation</span>
+      <h1 class="df-hero__headline">
+        Court-Admissible Digital Evidence
+        <span class="df-hero__accent">You Can Rely On</span>
+      </h1>
+      <p class="df-hero__sub">
+        From mobile device examination and cloud forensics to cyber fraud
+        investigation and financial forensics — KB ForTech delivers technically
+        sound, legally defensible digital investigation services across India.
+      </p>
+      <div class="df-hero__pills">
+        <span class="df-pill" *ngFor="let p of heroPills">{{ p }}</span>
+      </div>
+      <div class="df-hero__ctas">
+        <a routerLink="/contact" class="df-btn df-btn--primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          Talk to an Expert
+        </a>
+        <a routerLink="/services" class="df-btn df-btn--ghost">
+          All Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Terminal mini-panel -->
+    <div class="df-hero__terminal">
+      <div class="df-terminal__header">
+        <div class="df-dots"><span></span><span></span><span></span></div>
+        <span>forensic-engine · evidence acquisition</span>
+        <span class="df-live">● LIVE</span>
+      </div>
+      <div class="df-terminal__body">
+        <div class="df-tline" *ngFor="let l of terminalLines; let i = index"
+             [style.animation-delay]="(i * 0.18) + 's'">
+          <span class="df-tline__tag" [class]="'df-tline__tag--' + l.color">{{ l.tag }}</span>
+          <span class="df-tline__text">{{ l.text }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 1: Digital Forensics Services -->
+<section class="df-section df-section--mid" id="digital-forensics">
+  <div class="df-section__orb df-section__orb--cyan"></div>
+  <div class="df__container">
+
+    <div class="df-section__head">
+      <span class="df-tag"><span class="df-tag__dot"></span>Digital Forensics</span>
+      <h2 class="df-headline">
+        Device, Cloud & Network
+        <span class="df-accent">Forensic Examination</span>
+      </h2>
+      <p class="df-sub">
+        Forensically sound acquisition and analysis of digital evidence from every
+        platform — mobile, cloud, server, disk and network — with full chain-of-custody documentation.
+      </p>
+    </div>
+
+    <div class="df-cards">
+      <div class="df-card df-card--cyan"
+           *ngFor="let s of forensicsServices; let i = index"
+           [style.animation-delay]="(i * 0.06) + 's'">
+        <div class="df-card__icon">
+          <svg [attr.viewBox]="s.viewBox" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="s.path"/>
+          </svg>
+        </div>
+        <h3 class="df-card__title">{{ s.name }}</h3>
+        <p class="df-card__desc">{{ s.desc }}</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 2: Cyber Investigation + Data Analysis (2-col) -->
+<section class="df-section df-section--dark" id="investigation">
+  <div class="df-section__orb df-section__orb--amber"></div>
+  <div class="df__container">
+
+    <div class="df-split">
+
+      <!-- Cyber Investigation -->
+      <div class="df-split__col">
+        <span class="df-tag df-tag--amber"><span class="df-tag__dot df-tag__dot--amber"></span>Cyber Investigation</span>
+        <h2 class="df-headline">
+          Cyber Fraud &
+          <span class="df-accent-amber">Crime Investigation</span>
+        </h2>
+        <p class="df-sub">
+          Tracking digital criminals, attribution, financial forensics and
+          cryptocurrency investigation across every platform.
+        </p>
+        <div class="df-list">
+          <div class="df-list__item" *ngFor="let s of cyberServices">
+            <div class="df-list__icon df-list__icon--amber">
+              <svg [attr.viewBox]="s.viewBox" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path [attr.d]="s.path"/>
+              </svg>
+            </div>
+            <div>
+              <span class="df-list__name">{{ s.name }}</span>
+              <span class="df-list__desc">{{ s.desc }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="df-split__divider"></div>
+
+      <!-- Data Analysis -->
+      <div class="df-split__col">
+        <span class="df-tag df-tag--green"><span class="df-tag__dot df-tag__dot--green"></span>Data Analysis</span>
+        <h2 class="df-headline">
+          Forensic Data
+          <span class="df-accent-green">Analysis Services</span>
+        </h2>
+        <p class="df-sub">
+          Structured analysis of financial records, media artefacts, communications
+          and large-volume datasets for investigation and litigation support.
+        </p>
+        <div class="df-list">
+          <div class="df-list__item" *ngFor="let s of dataServices">
+            <div class="df-list__icon df-list__icon--green">
+              <svg [attr.viewBox]="s.viewBox" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path [attr.d]="s.path"/>
+              </svg>
+            </div>
+            <div>
+              <span class="df-list__name">{{ s.name }}</span>
+              <span class="df-list__desc">{{ s.desc }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3: Investigation Process -->
+<section class="df-section df-section--mid" id="process">
+  <div class="df__container">
+    <div class="df-section__head">
+      <span class="df-tag"><span class="df-tag__dot"></span>Investigation Process</span>
+      <h2 class="df-headline">
+        How We Conduct
+        <span class="df-accent">Every Investigation</span>
+      </h2>
+    </div>
+
+    <div class="df-process">
+      <!-- Track line -->
+      <div class="df-process__track">
+        <div class="df-process__track-fill"></div>
+      </div>
+
+      <div class="df-proc-step"
+           *ngFor="let p of processSteps; let i = index"
+           [style.animation-delay]="(i * 0.1) + 's'">
+        <div class="df-proc-step__node" [class]="'df-proc-step__node--' + p.color">
+          <svg [attr.viewBox]="p.viewBox" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="p.path"/>
+          </svg>
+          <span class="df-proc-step__num">{{ p.num }}</span>
+        </div>
+        <div class="df-proc-step__card">
+          <span class="df-proc-step__title">{{ p.title }}</span>
+          <span class="df-proc-step__desc">{{ p.desc }}</span>
+          <span class="df-proc-step__meta">{{ p.meta }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 4: Industries + Key Stats (2-col) -->
+<section class="df-section df-section--dark" id="industries">
+  <div class="df-section__orb df-section__orb--green"></div>
+  <div class="df__container">
+
+    <div class="df-industries">
+      <div class="df-industries__left">
+        <span class="df-tag"><span class="df-tag__dot"></span>Who We Serve</span>
+        <h2 class="df-headline">
+          Clients We
+          <span class="df-accent">Investigate For</span>
+        </h2>
+        <p class="df-sub">
+          Our forensic services are trusted by government agencies, law enforcement,
+          financial institutions, corporations and legal professionals.
+        </p>
+        <div class="df-ind-grid">
+          <div class="df-ind-card" *ngFor="let ind of industries">
+            <div class="df-ind-card__icon" [class]="'df-ind-card__icon--' + ind.color">
+              <svg [attr.viewBox]="ind.viewBox" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path [attr.d]="ind.path"/>
+              </svg>
+            </div>
+            <span>{{ ind.name }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="df-industries__right">
+        <div class="df-stat-card" *ngFor="let s of stats">
+          <span class="df-stat-card__num">{{ s.number }}</span>
+          <span class="df-stat-card__label">{{ s.label }}</span>
+          <div class="df-stat-card__bar">
+            <div class="df-stat-card__bar-fill" [style.width.%]="s.fill"></div>
+          </div>
+        </div>
+
+        <div class="df-cert-strip">
+          <div class="df-cert" *ngFor="let c of certifications">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2.5">
+              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span>{{ c }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 5: FAQ -->
+<section class="df-section df-section--mid" id="faq">
+  <div class="df__container df__container--narrow">
+    <div class="df-section__head">
+      <span class="df-tag"><span class="df-tag__dot"></span>FAQs</span>
+      <h2 class="df-headline">
+        Common Questions
+        <span class="df-accent">Answered</span>
+      </h2>
+    </div>
+
+    <div class="df-faq">
+      <div class="df-faq__item"
+           *ngFor="let f of faqs; let i = index"
+           [class.df-faq__item--open]="openFaq === i">
+        <button class="df-faq__q" (click)="toggleFaq(i)">
+          <span class="df-faq__num">{{ (i+1).toString().padStart(2,'0') }}</span>
+          <span class="df-faq__text">{{ f.q }}</span>
+          <svg class="df-faq__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path [attr.d]="openFaq === i ? 'M18 15l-6-6-6 6' : 'M6 9l6 6 6-6'"/>
+          </svg>
+        </button>
+        <div class="df-faq__a" *ngIf="openFaq === i">
+          <p>{{ f.a }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA -->
+<section class="df-cta">
+  <div class="df-cta__grid"></div>
+  <div class="df-cta__orb"></div>
+  <div class="df__container df__container--narrow df-cta__inner">
+    <span class="df-tag"><span class="df-tag__dot"></span>Start an Investigation</span>
+    <h2 class="df-cta__headline">
+      Need Digital Forensics or
+      <span class="df-cta__accent">Cyber Investigation?</span>
+    </h2>
+    <p class="df-cta__body">
+      Our certified forensic experts respond within the hour — 24×7 for urgent
+      incidents, data recovery emergencies and criminal investigations.
+    </p>
+    <div class="df-cta__btns">
+      <a routerLink="/contact" class="df-btn df-btn--primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Talk to a Forensic Expert
+      </a>
+      <a routerLink="/leas-support" class="df-btn df-btn--ghost">
+        LEAs Support
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <p class="df-cta__note">ISO/IEC 27037 Compliant · CBI Empanelled · 100% Confidential</p>
+  </div>
+</section>

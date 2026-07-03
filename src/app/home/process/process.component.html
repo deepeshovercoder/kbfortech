@@ -1,0 +1,59 @@
+<section class="process">
+
+  <div class="process__orb process__orb--1"></div>
+  <div class="process__orb process__orb--2"></div>
+
+  <div class="process__container">
+
+    <!-- Header -->
+    <div class="process__header">
+      <span class="process__tag">
+        <span class="process__tag-dot"></span>
+        Investigation Process
+      </span>
+      <h2 class="process__headline">
+        How We Handle
+        <span class="process__headline-accent">Every Investigation</span>
+      </h2>
+      <p class="process__sub">
+        Every case follows internationally accepted forensic methodology —
+        ensuring evidence integrity, chain of custody and full legal admissibility.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="process__steps">
+
+      <!-- Connecting line (desktop) -->
+      <div class="process__line">
+        <div class="process__line-fill"></div>
+      </div>
+
+      <div class="process__step"
+           *ngFor="let step of steps; let i = index"
+           [style.animation-delay]="(i * 0.12) + 's'">
+
+        <!-- Node -->
+        <div class="step__node" [class]="'step__node--' + step.color">
+          <div class="step__node-ring"></div>
+          <div class="step__node-core">
+            <svg [attr.viewBox]="step.viewBox" width="20" height="20" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path [attr.d]="step.path"/>
+            </svg>
+          </div>
+          <span class="step__num">{{ step.number }}</span>
+        </div>
+
+        <!-- Content card -->
+        <div class="step__card">
+          <h3 class="step__title">{{ step.title }}</h3>
+          <p class="step__desc">{{ step.desc }}</p>
+          <span class="step__meta">{{ step.meta }}</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

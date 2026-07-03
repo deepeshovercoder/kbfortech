@@ -1,0 +1,47 @@
+<section class="faq">
+
+  <div class="faq__orb faq__orb--1"></div>
+  <div class="faq__orb faq__orb--2"></div>
+
+  <div class="faq__container">
+
+    <div class="faq__header">
+      <span class="faq__tag">
+        <span class="faq__tag-dot"></span>
+        Frequently Asked Questions
+      </span>
+      <h2 class="faq__headline">
+        Common Questions
+        <span class="faq__headline-accent">Answered</span>
+      </h2>
+      <p class="faq__sub">
+        Everything you need to know about our digital forensics, data recovery,
+        cyber investigation and LEA support services.
+      </p>
+    </div>
+
+    <div class="faq__list">
+      <div class="faq-item"
+           *ngFor="let faq of faqs; let i = index"
+           [class.faq-item--open]="openedIndex === i">
+
+        <button class="faq-item__q" (click)="toggle(i)">
+          <span class="faq-item__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="faq-item__text">{{ faq.question }}</span>
+          <span class="faq-item__icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <path [attr.d]="openedIndex === i ? 'M18 15l-6-6-6 6' : 'M6 9l6 6 6-6'"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="faq-item__a" *ngIf="openedIndex === i">
+          <p>{{ faq.answer }}</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

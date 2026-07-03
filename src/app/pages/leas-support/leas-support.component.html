@@ -1,0 +1,214 @@
+<!-- ── HERO -->
+<section class="leas-hero">
+  <div class="leas-hero__grid"></div>
+  <div class="leas-hero__scan"></div>
+  <div class="leas-hero__orb leas-hero__orb--1"></div>
+  <div class="leas-hero__orb leas-hero__orb--2"></div>
+
+  <div class="leas-hero__container">
+    <div class="leas-hero__left">
+      <span class="l-tag"><span class="l-tag__dot"></span>Law Enforcement Support</span>
+      <h1 class="leas-hero__headline">
+        Digital Forensics &
+        <span class="leas-hero__accent">Investigation Support</span>
+        for Law Enforcement
+      </h1>
+      <p class="leas-hero__sub">
+        KB ForTech LLP is empanelled with the CBI, Enforcement Directorate,
+        Income Tax Department, DRI, GST Authorities and Indian Police — providing
+        court-admissible digital evidence, cyber investigation and expert witness
+        support to agencies across India.
+      </p>
+      <div class="leas-hero__badges">
+        <span class="leas-badge" *ngFor="let b of heroBadges">{{ b }}</span>
+      </div>
+      <div class="leas-hero__ctas">
+        <a routerLink="/contact" class="l-btn l-btn--primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          Contact Our LEA Team
+        </a>
+        <a routerLink="/services" class="l-btn l-btn--ghost">
+          View All Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: terminal-style status panel -->
+    <div class="leas-hero__panel">
+      <div class="l-panel__header">
+        <div class="l-panel__dots">
+          <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+        </div>
+        <span class="l-panel__title">LEA Empanelment Status</span>
+        <span class="l-panel__live">● ACTIVE</span>
+      </div>
+      <div class="l-panel__body">
+        <div class="l-panel__row" *ngFor="let a of agencyStatus">
+          <div class="l-panel__row-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <span class="l-panel__row-name">{{ a.name }}</span>
+          <span class="l-panel__row-status" [class]="'l-panel__row-status--' + a.color">{{ a.status }}</span>
+        </div>
+      </div>
+      <div class="l-panel__footer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5">
+          <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span>Court-admissible · ISO/IEC 27037 · Chain of Custody</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OVERVIEW + CORE CAPABILITIES -->
+<section class="leas-overview">
+  <div class="leas-overview__orb"></div>
+  <div class="leas__container">
+
+    <div class="leas-overview__grid">
+      <div class="leas-overview__left">
+        <span class="l-tag"><span class="l-tag__dot"></span>Overview</span>
+        <h2 class="l-headline">
+          Trusted Digital Forensics Partner
+          <span class="l-accent">for Indian Agencies</span>
+        </h2>
+        <p class="l-body">
+          Our dedicated LEA team provides rapid, technically sound and legally
+          defensible digital investigation support — from on-site evidence
+          acquisition during search & seizure operations to expert witness
+          testimony in courts across India.
+        </p>
+        <p class="l-body">
+          Every engagement is handled with the highest confidentiality, with
+          evidence protocols that satisfy Indian Evidence Act requirements and
+          international forensic standards.
+        </p>
+      </div>
+
+      <div class="leas-overview__right">
+        <div class="cap-card" *ngFor="let c of capabilities">
+          <div class="cap-card__icon" [class]="'cap-card__icon--' + c.color">
+            <svg [attr.viewBox]="c.viewBox" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path [attr.d]="c.path"/>
+            </svg>
+          </div>
+          <div>
+            <span class="cap-card__title">{{ c.title }}</span>
+            <span class="cap-card__desc">{{ c.desc }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── INVESTIGATION SERVICES -->
+<section class="leas-services">
+  <div class="leas-services__orb"></div>
+  <div class="leas__container">
+
+    <div class="leas-services__header">
+      <span class="l-tag"><span class="l-tag__dot"></span>Investigation Services</span>
+      <h2 class="l-headline">
+        Comprehensive LEA
+        <span class="l-accent">Support Services</span>
+      </h2>
+      <p class="l-body" style="max-width:620px;margin:0 auto;">
+        A complete suite of digital forensics and investigation services designed
+        specifically for law enforcement, judicial and government requirements.
+      </p>
+    </div>
+
+    <div class="leas-services__grid">
+      <div class="svc-card"
+           *ngFor="let s of investigationServices; let i = index"
+           [style.animation-delay]="(i * 0.06) + 's'">
+        <div class="svc-card__num">{{ (i + 1).toString().padStart(2,'0') }}</div>
+        <div class="svc-card__icon" [class]="'svc-card__icon--' + s.color">
+          <svg [attr.viewBox]="s.viewBox" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="s.path"/>
+          </svg>
+        </div>
+        <h3 class="svc-card__title">{{ s.title }}</h3>
+        <p class="svc-card__desc">{{ s.desc }}</p>
+        <div class="svc-card__tags">
+          <span *ngFor="let tag of s.tags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROCESS -->
+<section class="leas-process">
+  <div class="leas__container">
+    <div class="leas-process__header">
+      <span class="l-tag"><span class="l-tag__dot"></span>Investigation Process</span>
+      <h2 class="l-headline">
+        How We Support
+        <span class="l-accent">Every LEA Engagement</span>
+      </h2>
+    </div>
+
+    <div class="leas-process__steps">
+      <div class="proc-step" *ngFor="let p of processSteps; let i = index; let last = last">
+        <div class="proc-step__node" [class]="'proc-step__node--' + p.color">
+          <svg [attr.viewBox]="p.viewBox" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="p.path"/>
+          </svg>
+        </div>
+        <div class="proc-step__connector" *ngIf="!last"></div>
+        <div class="proc-step__body">
+          <span class="proc-step__num">{{ p.num }}</span>
+          <span class="proc-step__title">{{ p.title }}</span>
+          <span class="proc-step__desc">{{ p.desc }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA -->
+<section class="leas-cta">
+  <div class="leas-cta__grid"></div>
+  <div class="leas-cta__orb"></div>
+  <div class="leas__container leas-cta__inner">
+    <span class="l-tag"><span class="l-tag__dot"></span>Get LEA Support</span>
+    <h2 class="leas-cta__headline">
+      Need Forensic Support for
+      <span class="leas-cta__accent">an Investigation?</span>
+    </h2>
+    <p class="leas-cta__body">
+      Our LEA team responds immediately. Reach out for search & seizure
+      support, digital evidence analysis or expert court testimony.
+    </p>
+    <div class="leas-cta__btns">
+      <a routerLink="/contact" class="l-btn l-btn--primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Contact LEA Team
+      </a>
+      <a routerLink="/services" class="l-btn l-btn--ghost">
+        All Services
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="leas-cta__trust">
+      <span>CBI · ED · ITD · DRI · GST · Indian Police</span>
+    </div>
+  </div>
+</section>

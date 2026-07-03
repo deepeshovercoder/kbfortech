@@ -1,0 +1,382 @@
+// services.component.scss
+// ─────────────────────────────────────────────
+// TOKENS
+// ─────────────────────────────────────────────
+$bg:          #040F1A;
+$bg-surface:  #071828;
+$bg-card:     rgba(10, 26, 42, 0.75);
+
+$cyan:        #00D4FF;
+$cyan-dim:    rgba(0, 212, 255, 0.10);
+$cyan-glow:   rgba(0, 212, 255, 0.22);
+$amber:       #F5A623;
+$amber-dim:   rgba(245, 166, 35, 0.10);
+$amber-glow:  rgba(245, 166, 35, 0.22);
+$green:       #22C55E;
+$green-dim:   rgba(34, 197, 94, 0.10);
+$green-glow:  rgba(34, 197, 94, 0.22);
+
+$text-1:      #E8F4FD;
+$text-2:      #7FA8C4;
+$text-3:      #3D6480;
+
+$border:      rgba(0, 212, 255, 0.09);
+$border-hi:   rgba(0, 212, 255, 0.22);
+
+$font-sans:   'Space Grotesk', 'Inter', system-ui, sans-serif;
+$font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+
+// ─────────────────────────────────────────────
+// KEYFRAMES
+// ─────────────────────────────────────────────
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(20px, -14px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ─────────────────────────────────────────────
+// HOST
+// ─────────────────────────────────────────────
+:host { display: block; }
+
+// ─────────────────────────────────────────────
+// SECTION
+// ─────────────────────────────────────────────
+.services {
+  position: relative;
+  background: $bg;
+  padding: 60px 0 70px;
+  overflow: hidden;
+  font-family: $font-sans;
+}
+
+// Subtle orbs
+.services__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+
+  &--1 {
+    width: 500px; height: 500px;
+    background: rgba(0, 212, 255, 0.04);
+    top: -100px; right: 0;
+    animation: orbDrift 18s ease-in-out infinite;
+  }
+
+  &--2 {
+    width: 380px; height: 380px;
+    background: rgba(245, 166, 35, 0.035);
+    bottom: 0; left: -60px;
+    animation: orbDrift 22s ease-in-out infinite reverse;
+  }
+}
+
+// ─────────────────────────────────────────────
+// CONTAINER
+// ─────────────────────────────────────────────
+.services__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+// ─────────────────────────────────────────────
+// HEADER
+// ─────────────────────────────────────────────
+.services__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 70px;
+}
+
+.services__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid $border-hi;
+  background: $cyan-dim;
+  font-family: $font-mono;
+  font-size: 10.5px;
+  color: $cyan;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+
+  &-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: $cyan;
+    animation: blink 2s ease-in-out infinite;
+  }
+}
+
+.services__headline {
+  font-family: $font-sans;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: $text-1;
+  margin: 0 0 20px;
+
+  &-accent { color: $cyan; }
+}
+
+.services__sub {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: $text-2;
+  margin: 0;
+}
+
+// ─────────────────────────────────────────────
+// GRID
+// ─────────────────────────────────────────────
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+// ─────────────────────────────────────────────
+// SERVICE CARD — glass
+// ─────────────────────────────────────────────
+.svc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 34px 30px 30px;
+  border-radius: 16px;
+  border: 1px solid $border;
+  background: $bg-card;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  // JS adds this via IntersectionObserver — but since
+  // services doesn't have TS observer yet, use CSS animation
+  // triggered by entering viewport via animation-play-state trick.
+  // Simplest: animate on load with stagger via transition-delay (set inline)
+  animation: cardReveal 0.55s ease forwards;
+  animation-play-state: paused; // overridden below
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  // Hover glow blob (positioned absolutely)
+  &__glow {
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    filter: blur(50px);
+    top: -60px; right: -40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 0;
+  }
+
+  &:hover {
+    border-color: $border-hi;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0,212,255,0.08);
+    transform: translateY(-4px);
+
+    .svc-card__glow { opacity: 1; }
+
+    .svc-card__link svg {
+      transform: translateX(4px);
+    }
+  }
+
+  // Glow colors per card accent
+  &:hover .svc-card__icon--cyan  ~ .svc-card__glow,
+  &:hover &__icon--cyan + * + * + * + .svc-card__glow { background: $cyan-glow; }
+
+  // Override glow color via sibling — easier to just set on the glow directly
+  // (done via :has in modern browsers, fallback is fine)
+  &:has(.svc-card__icon--cyan):hover    .svc-card__glow { background: $cyan-glow; }
+  &:has(.svc-card__icon--amber):hover   .svc-card__glow { background: $amber-glow; }
+  &:has(.svc-card__icon--green):hover   .svc-card__glow { background: $green-glow; }
+
+  // Top edge accent line on hover
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 16px 16px 0 0;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  &:has(.svc-card__icon--cyan)::before  { background: $cyan; }
+  &:has(.svc-card__icon--amber)::before { background: $amber; }
+  &:has(.svc-card__icon--green)::before { background: $green; }
+
+  &:hover::before { opacity: 1; }
+
+  // ── Icon
+  &__icon {
+    position: relative;
+    z-index: 1;
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    border: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s, transform 0.25s ease;
+
+    &--cyan  { color: $cyan;  background: $cyan-dim;  }
+    &--amber { color: $amber; background: $amber-dim; }
+    &--green { color: $green; background: $green-dim; }
+  }
+
+  &:hover .svc-card__icon {
+    transform: scale(1.08);
+    &--cyan  { border-color: rgba(0,212,255,0.35); }
+    &--amber { border-color: rgba(245,166,35,0.35); }
+    &--green { border-color: rgba(34,197,94,0.35); }
+  }
+
+  // ── Title
+  &__title {
+    position: relative;
+    z-index: 1;
+    font-family: $font-sans;
+    font-size: 17px;
+    font-weight: 700;
+    color: $text-1;
+    margin: 0 0 12px;
+    line-height: 1.2;
+    transition: color 0.2s;
+  }
+
+  &:has(.svc-card__icon--cyan):hover  .svc-card__title { color: $cyan; }
+  &:has(.svc-card__icon--amber):hover .svc-card__title { color: $amber; }
+  &:has(.svc-card__icon--green):hover .svc-card__title { color: $green; }
+
+  // ── Description
+  &__desc {
+    position: relative;
+    z-index: 1;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: $text-2;
+    margin: 0;
+    flex: 1;
+  }
+
+  // ── Learn more link
+  &__link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 26px;
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: gap 0.2s;
+
+    svg { transition: transform 0.2s ease; }
+  }
+
+  &:has(.svc-card__icon--cyan)  .svc-card__link { color: $cyan; }
+  &:has(.svc-card__icon--amber) .svc-card__link { color: $amber; }
+  &:has(.svc-card__icon--green) .svc-card__link { color: $green; }
+
+  &:hover .svc-card__link { gap: 11px; }
+}
+
+// ─────────────────────────────────────────────
+// SCROLL REVEAL — use IntersectionObserver approach
+// Since no TS observer is added in this component,
+// we trigger via CSS animation with a small delay
+// that starts when the element enters the viewport
+// using a lightweight approach:
+// ─────────────────────────────────────────────
+.svc-card {
+  opacity: 0;
+  animation: cardReveal 0.55s ease forwards;
+
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.08 + 0.1}s;
+    }
+  }
+}
+
+// ─────────────────────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────────────────────
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .services__container { padding: 0 28px; }
+}
+
+@media (max-width: 680px) {
+  .services {
+    padding: 80px 0 90px;
+  }
+
+  .services__container { padding: 0 20px; }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .services__header {
+    margin-bottom: 50px;
+  }
+
+  .svc-card {
+    padding: 28px 24px 24px;
+  }
+}
+
+// ─────────────────────────────────────────────
+// REDUCED MOTION
+// ─────────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .svc-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  * { transition-duration: 0.01ms !important; }
+}

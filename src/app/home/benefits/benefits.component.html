@@ -1,0 +1,42 @@
+<section class="benefits">
+
+  <div class="benefits__orb benefits__orb--1"></div>
+  <div class="benefits__orb benefits__orb--2"></div>
+
+  <div class="benefits__container">
+
+    <div class="benefits__header">
+      <span class="benefits__tag">
+        <span class="benefits__tag-dot"></span>
+        Client Benefits
+      </span>
+      <h2 class="benefits__headline">
+        What You Gain Working
+        <span class="benefits__headline-accent">With KB ForTech</span>
+      </h2>
+      <p class="benefits__sub">
+        Technical expertise, investigative excellence and legal precision —
+        so you recover faster, investigate smarter and stay protected.
+      </p>
+    </div>
+
+    <div class="benefits__grid">
+      <div class="ben-card"
+           *ngFor="let b of benefits; let i = index"
+           [style.animation-delay]="(i * 0.08) + 's'">
+
+        <div class="ben-card__icon" [class]="'ben-card__icon--' + b.color">
+          <svg [attr.viewBox]="b.viewBox" width="20" height="20" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path [attr.d]="b.path"/>
+          </svg>
+        </div>
+
+        <h3 class="ben-card__title">{{ b.title }}</h3>
+        <p class="ben-card__desc">{{ b.desc }}</p>
+
+      </div>
+    </div>
+
+  </div>
+</section>

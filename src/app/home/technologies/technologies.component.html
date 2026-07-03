@@ -1,0 +1,49 @@
+<section class="tech">
+
+  <div class="tech__orb tech__orb--1"></div>
+  <div class="tech__orb tech__orb--2"></div>
+
+  <div class="tech__container">
+
+    <div class="tech__header">
+      <span class="tech__tag">
+        <span class="tech__tag-dot"></span>
+        Technologies & Tools
+      </span>
+      <h2 class="tech__headline">
+        Industry-Leading Tools
+        <span class="tech__headline-accent">We Work With</span>
+      </h2>
+      <p class="tech__sub">
+        Globally recognized forensic platforms, cybersecurity frameworks and
+        investigation utilities — delivering accurate, secure and legally defensible results.
+      </p>
+    </div>
+
+    <div class="tech__grid">
+      <div class="tech-card"
+           *ngFor="let cat of categories; let i = index"
+           [style.animation-delay]="(i * 0.1) + 's'">
+
+        <div class="tech-card__header">
+          <div class="tech-card__icon" [class]="'tech-card__icon--' + cat.color">
+            <svg [attr.viewBox]="cat.viewBox" width="20" height="20" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path [attr.d]="cat.path"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="tech-card__title">{{ cat.title }}</h3>
+            <span class="tech-card__count">{{ cat.tools.length }} tools</span>
+          </div>
+        </div>
+
+        <div class="tech-card__tools">
+          <span class="tech-card__tool" *ngFor="let tool of cat.tools">{{ tool }}</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

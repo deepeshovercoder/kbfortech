@@ -1,0 +1,235 @@
+<!-- hero.component.html -->
+<section class="hero" #heroSection>
+
+  <!-- Animated grid background -->
+  <div class="hero__grid-bg"></div>
+
+  <!-- Floating scan lines -->
+  <div class="hero__scanlines"></div>
+
+  <!-- Particle nodes -->
+  <div class="hero__particles" #particlesContainer></div>
+
+  <!-- Top status bar -->
+  <div class="hero__status-bar">
+    <div class="status-bar__inner">
+      <div class="status-item">
+        <span class="status-dot status-dot--green"></span>
+        <span class="status-label">Systems Operational</span>
+      </div>
+      <div class="status-divider"></div>
+      <div class="status-item">
+        <span class="status-dot status-dot--amber"></span>
+        <span class="status-label">24/7 Incident Response Active</span>
+      </div>
+      <div class="status-divider"></div>
+      <div class="status-item">
+        <span class="status-dot status-dot--cyan"></span>
+        <span class="status-label">ISO 27001 Certified</span>
+      </div>
+      <div class="status-divider"></div>
+      <div class="status-item">
+        <span class="status-dot status-dot--cyan"></span>
+        <span class="status-label">MSME Certified</span>
+      </div>
+      <div class="status-divider"></div>
+      <div class="status-item">
+        <span class="status-dot status-dot--cyan"></span>
+        <span class="status-label">Start-ups Acknowledged</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__container">
+
+    <!-- LEFT COLUMN -->
+    <div class="hero__left" @fadeInUp>
+
+      <!-- Badge -->
+      <div class="hero__badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Trusted by CBI, ITD, Indian Police & Government Agencies</span>
+      </div>
+
+      <div class="hero__tagline">
+  <span class="hero__tagline-line">
+    Uncovering the <strong>Digital Truths.</strong>
+  </span>
+
+        <span class="hero__tagline-line">
+    Empowering Justice through Forensic Excellence
+   </span>
+
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="hero__headline">
+        <span class="headline__line headline__line--plain">Digital Forensics</span>
+        <span class="headline__line headline__line--accent">
+          <span class="accent-text" #typedText></span><span class="cursor">|</span>
+        </span>
+        <span class="headline__line headline__line--plain">You Can Trust.</span>
+      </h1>
+
+      <!-- Sub description -->
+      <p class="hero__description">
+        KB ForTech LLP is a specialized Digital Forensics and Risk Advisory firm
+        delivering Data Recovery, Cyber Investigation, LEA Support, Forensic Audit,
+        and Risk Management Consulting — for enterprises, legal professionals,
+        financial institutions, and government agencies across India.
+      </p>
+
+      <!-- Live stat strip -->
+      <div class="hero__stats">
+        <div class="stat-card">
+          <span class="stat-card__number" data-target="98">0</span><span class="stat-card__symbol">%</span>
+          <span class="stat-card__label">Data Recovery Rate</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-card__number" data-target="5">0</span><span class="stat-card__symbol">+</span>
+          <span class="stat-card__label">Years of Expertise</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-card__number" data-target="500">0</span><span class="stat-card__symbol">+</span>
+          <span class="stat-card__label">Cases Resolved</span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero__ctas">
+        <button class="btn btn--primary" routerLink="/contact">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          Talk to an Expert
+          <span class="btn__shine"></span>
+        </button>
+
+        <button class="btn btn--secondary" routerLink="/services">
+          Explore Services
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Trust logos -->
+      <div class="hero__trust">
+        <span class="trust__label">Trusted by</span>
+        <div class="trust__logos">
+          <span class="trust__logo-pill">CBI</span>
+          <span class="trust__logo-pill">ITD</span>
+          <span class="trust__logo-pill">Indian Police</span>
+          <span class="trust__logo-pill">Govt. of India</span>
+          <span class="trust__logo-pill">BFSI</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN — Terminal / Forensic Scanner -->
+    <div class="hero__right">
+      <div class="forensic-panel">
+
+        <!-- Panel header -->
+        <div class="forensic-panel__header">
+          <div class="panel-dots">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+          </div>
+          <span class="panel-title">KB ForTech — Forensic Analysis Engine v4.2</span>
+          <div class="panel-status">
+            <span class="live-badge">● LIVE</span>
+          </div>
+        </div>
+
+        <!-- Terminal output -->
+        <div class="forensic-panel__body" #terminalBody>
+          <div class="terminal-line terminal-line--prompt">
+            <span class="t-prompt">forensic&#64;kbfortech:~$</span>
+            <span class="t-cmd"> acquire --device mobile_exhibit_07 --hash sha256</span>
+          </div>
+          <div class="terminal-line terminal-line--info">
+            <span class="t-tag t-tag--cyan">[INFO]</span> Connecting to device... <span class="t-val">Pixel 7 Pro detected</span>
+          </div>
+          <div class="terminal-line terminal-line--success">
+            <span class="t-tag t-tag--green">[OK]</span> Physical acquisition complete — 128GB image captured
+          </div>
+          <div class="terminal-line terminal-line--info">
+            <span class="t-tag t-tag--cyan">[SCAN]</span> Running keyword search across 2.4M artifacts...
+          </div>
+          <div class="terminal-line terminal-line--warn">
+            <span class="t-tag t-tag--amber">[ALERT]</span> 17 deleted WhatsApp records recovered
+          </div>
+          <div class="terminal-line terminal-line--info">
+            <span class="t-tag t-tag--cyan">[HASH]</span> SHA-256 integrity verified: <span class="t-val">a3f1...9c2d ✓</span>
+          </div>
+          <div class="terminal-line terminal-line--info">
+            <span class="t-tag t-tag--cyan">[CHAIN]</span> Chain of custody log updated
+          </div>
+          <div class="terminal-line terminal-line--success">
+            <span class="t-tag t-tag--green">[DONE]</span> Report generated — court-admissible format
+          </div>
+          <div class="terminal-line terminal-line--prompt">
+            <span class="t-prompt">forensic&#64;kbfortech:~$</span>
+            <span class="t-cursor">█</span>
+          </div>
+        </div>
+
+        <!-- Stats overlay inside panel -->
+        <div class="forensic-panel__metrics">
+          <div class="metric">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+            <span class="metric__label">Evidence Chain Intact</span>
+            <span class="metric__value metric__value--green">VERIFIED</span>
+          </div>
+          <div class="metric">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
+            </svg>
+            <span class="metric__label">Analysis Time</span>
+            <span class="metric__value">00:04:17</span>
+          </div>
+          <div class="metric">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span class="metric__label">Integrity Score</span>
+            <span class="metric__value metric__value--green">100%</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating service pills -->
+      <div class="service-pill service-pill--1">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        Digital Forensics
+      </div>
+      <div class="service-pill service-pill--2">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Data Recovery
+      </div>
+      <div class="service-pill service-pill--3">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2.5">
+          <path d="M1 6s+4-2 7-2 7 2 7 2"/><path d="M1 12s4-2 7-2 7 2 7 2"/><path d="M1 18s4-2 7-2 7 2 7 2"/>
+        </svg>
+        Cyber Investigation
+      </div>
+
+    </div>
+  </div>
+
+
+</section>

@@ -1,0 +1,86 @@
+<section class="industries">
+
+  <div class="industries__orb industries__orb--1"></div>
+  <div class="industries__orb industries__orb--2"></div>
+
+  <div class="industries__container">
+
+    <div class="industries__header">
+      <span class="industries__tag">
+        <span class="industries__tag-dot"></span>
+        Who We Serve
+      </span>
+      <h2 class="industries__headline">
+        Trusted Across
+        <span class="industries__headline-accent">Government & Industry</span>
+      </h2>
+      <p class="industries__sub">
+        From central investigative agencies to enterprises and financial
+        institutions — our forensic expertise spans every sector that demands
+        accuracy and legal defensibility.
+      </p>
+    </div>
+
+    <!-- Industries served -->
+    <div class="industries__grid">
+      <div class="ind-card"
+           *ngFor="let ind of industries; let i = index"
+           [style.animation-delay]="(i * 0.07) + 's'">
+        <div class="ind-card__icon" [class]="'ind-card__icon--' + ind.color">
+          <svg [attr.viewBox]="ind.viewBox" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path [attr.d]="ind.path"/>
+          </svg>
+        </div>
+        <h3 class="ind-card__title">{{ ind.title }}</h3>
+        <p class="ind-card__desc">{{ ind.desc }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Clients strip -->
+  <div class="clients">
+    <div class="clients__container">
+
+      <div class="clients__header">
+        <span class="clients__tag">
+          <span class="clients__tag-dot"></span>
+          Empanelled & Trusted By
+        </span>
+        <h2 class="clients__headline">Our Government & Institutional Clients</h2>
+      </div>
+
+      <div class="clients__grid">
+        <div class="client-card" *ngFor="let c of clients">
+
+          <div class="client-card__icon">
+            <img
+              [src]="c.logo"
+              [alt]="c.name"
+              class="client-card__img"
+            />
+          </div>
+
+          <span class="client-card__abbr">{{ c.abbr }}</span>
+          <span class="client-card__name">{{ c.name }}</span>
+
+        </div>
+      </div>
+      <!-- Confidentiality note -->
+      <div class="client-note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+          <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+        </svg>
+        <p>
+          Due to the confidential nature of investigative and government engagements,
+          specific case details and client identities cannot be publicly disclosed.
+          Logos and names listed represent categories of empanelment and trusted
+          relationships, verifiable upon formal request.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</section>

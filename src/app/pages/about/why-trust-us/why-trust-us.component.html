@@ -1,0 +1,57 @@
+<section class="why-trust">
+
+  <div class="why-trust__orb why-trust__orb--1"></div>
+  <div class="why-trust__orb why-trust__orb--2"></div>
+
+  <div class="why-trust__container">
+
+    <div class="why-trust__header">
+      <span class="why-trust__tag">
+        <span class="why-trust__tag-dot"></span>
+        Why Clients Trust Us
+      </span>
+      <h2 class="why-trust__headline">
+        Delivering Confidence Through
+        <span class="why-trust__headline-accent">Every Investigation</span>
+      </h2>
+      <p class="why-trust__sub">
+        Organizations trust KB ForTech because we combine technical excellence,
+        legal compliance, confidentiality and rapid response to solve complex
+        digital challenges.
+      </p>
+    </div>
+
+    <!-- Metrics strip -->
+    <div class="why-trust__metrics">
+      <div class="metric" *ngFor="let m of metrics">
+        <span class="metric__num">{{ m.number }}</span>
+        <span class="metric__label">{{ m.label }}</span>
+        <div class="metric__bar">
+          <div class="metric__bar-fill" [style.width.%]="m.fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust cards -->
+    <div class="why-trust__grid">
+      <div class="wt-card"
+           *ngFor="let c of cards; let i = index"
+           [style.animation-delay]="(i * 0.08) + 's'">
+
+        <div class="wt-card__glass-edge"></div>
+
+        <div class="wt-card__icon" [class]="'wt-card__icon--' + c.color">
+          <svg [attr.viewBox]="c.viewBox" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path [attr.d]="c.path"/>
+          </svg>
+        </div>
+
+        <h3 class="wt-card__title">{{ c.title }}</h3>
+        <p class="wt-card__desc">{{ c.desc }}</p>
+
+      </div>
+    </div>
+
+  </div>
+</section>

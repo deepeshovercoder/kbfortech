@@ -1,0 +1,56 @@
+<!-- services.component.html -->
+<section class="services">
+
+  <div class="services__orb services__orb--1"></div>
+  <div class="services__orb services__orb--2"></div>
+
+  <div class="services__container">
+
+    <!-- Header -->
+    <div class="services__header">
+      <span class="services__tag">
+        <span class="services__tag-dot"></span>
+        Our Core Services
+      </span>
+      <h2 class="services__headline">
+        Comprehensive Forensics &
+        <span class="services__headline-accent">Cyber Security</span> Solutions
+      </h2>
+      <p class="services__sub">
+        End-to-end digital investigation, data recovery and enterprise risk management
+        for organizations, legal professionals and government agencies.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="services__grid">
+      <a class="svc-card"
+         *ngFor="let s of services; let i = index"
+         [routerLink]="s.link"
+         [style.transition-delay]="(i * 0.07) + 's'">
+
+        <div class="svc-card__glow"></div>
+
+        <div class="svc-card__icon" [class]="'svc-card__icon--' + s.color">
+          <svg [attr.viewBox]="s.viewBox" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path [attr.d]="s.path"/>
+          </svg>
+        </div>
+
+        <h3 class="svc-card__title">{{ s.title }}</h3>
+        <p class="svc-card__desc">{{ s.description }}</p>
+
+        <span class="svc-card__link">
+          Learn More
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </span>
+
+      </a>
+    </div>
+
+  </div>
+</section>

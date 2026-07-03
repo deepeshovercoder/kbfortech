@@ -1,0 +1,53 @@
+<!-- industries.component.html -->
+<section class="industries">
+
+  <div class="ind__orb ind__orb--1"></div>
+  <div class="ind__orb ind__orb--2"></div>
+
+  <div class="ind__container">
+
+    <!-- Header -->
+    <div class="ind__header">
+      <span class="ind__tag">
+        <span class="ind__tag-dot"></span>
+        Industries We Serve
+      </span>
+      <h2 class="ind__headline">
+        Protecting Organizations
+        <span class="ind__headline-accent">Across Every Sector</span>
+      </h2>
+      <p class="ind__sub">
+        From government agencies and law enforcement to financial institutions and
+        enterprises — our certified forensic experts deliver trusted investigation,
+        recovery and security solutions across India.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="ind__grid">
+      <div class="ind-card"
+           *ngFor="let item of industries; let i = index"
+           [style.animation-delay]="(i * 0.08) + 's'">
+
+        <div class="ind-card__top">
+          <div class="ind-card__icon" [class]="'ind-card__icon--' + item.color">
+            <svg [attr.viewBox]="item.viewBox" width="20" height="20" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path [attr.d]="item.path"/>
+            </svg>
+          </div>
+          <span class="ind-card__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+        </div>
+
+        <h3 class="ind-card__title">{{ item.title }}</h3>
+        <p class="ind-card__desc">{{ item.desc }}</p>
+
+        <div class="ind-card__tags">
+          <span *ngFor="let tag of item.tags" class="ind-card__tag">{{ tag }}</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

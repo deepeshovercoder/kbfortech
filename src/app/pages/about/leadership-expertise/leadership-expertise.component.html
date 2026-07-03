@@ -1,0 +1,62 @@
+<section class="leadership">
+
+  <div class="leadership__orb leadership__orb--1"></div>
+  <div class="leadership__orb leadership__orb--2"></div>
+
+  <div class="leadership__container">
+
+    <div class="leadership__header">
+      <span class="leadership__tag">
+        <span class="leadership__tag-dot"></span>
+        Leadership & Expertise
+      </span>
+      <h2 class="leadership__headline">
+        Experts Behind Every
+        <span class="leadership__headline-accent">Successful Investigation</span>
+      </h2>
+      <p class="leadership__sub">
+        Our multidisciplinary team combines years of experience in digital forensics,
+        cyber investigation, financial crime analysis and enterprise risk management
+        to deliver reliable, legally defensible, technology-driven solutions.
+      </p>
+    </div>
+
+    <div class="leadership__grid">
+
+      <!-- Featured card -->
+      <div class="lead-card lead-card--featured">
+        <div class="lead-card__badge">FEATURED</div>
+        <div class="lead-card__icon lead-card__icon--cyan">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+          </svg>
+        </div>
+        <h3 class="lead-card__title">Industry Specialists</h3>
+        <p class="lead-card__desc">
+          Our experts bring extensive experience in Digital Forensics, Incident
+          Response, Cyber Investigation, Data Recovery, Financial Fraud Investigation
+          and Risk Advisory across both public and private sectors.
+        </p>
+        <div class="lead-card__tags">
+          <span>Digital Forensics</span>
+          <span>Incident Response</span>
+          <span>Risk Advisory</span>
+        </div>
+      </div>
+
+      <!-- Standard cards -->
+      <div class="lead-card" *ngFor="let l of leaders">
+        <div class="lead-card__icon" [class]="'lead-card__icon--' + l.color">
+          <svg [attr.viewBox]="l.viewBox" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path [attr.d]="l.path"/>
+          </svg>
+        </div>
+        <h3 class="lead-card__title">{{ l.title }}</h3>
+        <p class="lead-card__desc">{{ l.desc }}</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>

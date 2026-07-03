@@ -1,0 +1,447 @@
+// why-choose.component.scss
+// ─────────────────────────────────────────────
+// TOKENS
+// ─────────────────────────────────────────────
+$bg:          #040F1A;
+$bg-surface:  #071828;
+$bg-card:     rgba(10, 26, 42, 0.72);
+$bg-core:     #071828;
+
+$cyan:        #00D4FF;
+$cyan-dim:    rgba(0, 212, 255, 0.10);
+$cyan-glow:   rgba(0, 212, 255, 0.25);
+$amber:       #F5A623;
+$amber-dim:   rgba(245, 166, 35, 0.10);
+$green:       #22C55E;
+$green-dim:   rgba(34, 197, 94, 0.10);
+
+$text-1:      #E8F4FD;
+$text-2:      #7FA8C4;
+$text-3:      #3D6480;
+
+$border:      rgba(0, 212, 255, 0.09);
+$border-hi:   rgba(0, 212, 255, 0.24);
+
+$font-sans:   'Space Grotesk', 'Inter', system-ui, sans-serif;
+$font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+
+// ─────────────────────────────────────────────
+// KEYFRAMES
+// ─────────────────────────────────────────────
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(20px, -14px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+@keyframes corePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.2), 0 0 40px rgba(0,212,255,0.1); }
+  50%       { box-shadow: 0 0 0 14px rgba(0,212,255,0), 0 0 60px rgba(0,212,255,0.18); }
+}
+
+@keyframes revealLeft {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes revealRight {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ─────────────────────────────────────────────
+// HOST
+// ─────────────────────────────────────────────
+:host { display: block; }
+
+// ─────────────────────────────────────────────
+// SECTION
+// ─────────────────────────────────────────────
+.why {
+  position: relative;
+  background: $bg-surface;
+  padding: 50px 0 100px;
+  overflow: hidden;
+  font-family: $font-sans;
+
+  // subtle top separator
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $border-hi, transparent);
+  }
+}
+
+.why__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+
+  &--1 {
+    width: 420px; height: 420px;
+    background: rgba(0, 212, 255, 0.045);
+    top: -80px; left: -40px;
+    animation: orbDrift 16s ease-in-out infinite;
+  }
+
+  &--2 {
+    width: 360px; height: 360px;
+    background: rgba(245, 166, 35, 0.03);
+    bottom: 60px; right: -40px;
+    animation: orbDrift 20s ease-in-out infinite reverse;
+  }
+}
+
+// ─────────────────────────────────────────────
+// CONTAINER
+// ─────────────────────────────────────────────
+.why__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+// ─────────────────────────────────────────────
+// HEADER
+// ─────────────────────────────────────────────
+.why__header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 70px;
+}
+
+.why__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid $border-hi;
+  background: $cyan-dim;
+  font-family: $font-mono;
+  font-size: 10.5px;
+  color: $cyan;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+
+  &-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: $cyan;
+    animation: blink 2s ease-in-out infinite;
+  }
+}
+
+.why__headline {
+  font-family: $font-sans;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: $text-1;
+  margin: 0 0 20px;
+
+  &-accent { color: $cyan; display: block; }
+}
+
+.why__sub {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: $text-2;
+  margin: 0;
+}
+
+// ─────────────────────────────────────────────
+// BODY — 3 columns
+// ─────────────────────────────────────────────
+.why__body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+// ─────────────────────────────────────────────
+// FEATURE CARDS
+// ─────────────────────────────────────────────
+.why__features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid $border;
+  background: $bg-card;
+  backdrop-filter: blur(14px);
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+  animation: revealLeft 0.5s ease both;
+
+  &--right {
+    animation-name: revealRight;
+  }
+
+  &:hover {
+    border-color: $border-hi;
+    background: rgba(10, 28, 46, 0.9);
+    transform: translateX(-4px);
+  }
+
+  &--right:hover {
+    transform: translateX(4px);
+  }
+
+  &__icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: border-color 0.2s, background 0.2s;
+
+    &--cyan  { color: $cyan;  background: $cyan-dim; }
+    &--amber { color: $amber; background: $amber-dim; }
+    &--green { color: $green; background: $green-dim; }
+  }
+
+  &:hover .feat-card__icon--cyan  { border-color: rgba(0,212,255,0.3); }
+  &:hover .feat-card__icon--amber { border-color: rgba(245,166,35,0.3); }
+  &:hover .feat-card__icon--green { border-color: rgba(34,197,94,0.3); }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: $font-sans;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: $text-1;
+    line-height: 1.2;
+  }
+
+  &__desc {
+    font-size: 11.5px;
+    color: $text-3;
+    line-height: 1.5;
+  }
+}
+
+// Left cards — content right of icon (default)
+// Right cards — icon then content (same order, mirrored by flex-direction in parent)
+
+// ─────────────────────────────────────────────
+// CENTER ORBITAL
+// ─────────────────────────────────────────────
+.why__center {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  flex-shrink: 0;
+}
+
+// Orbit rings
+.orbit {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 1px dashed $border-hi;
+  pointer-events: none;
+
+  &--1 {
+    width: 100%; height: 100%;
+    transform: translate(-50%, -50%);
+    animation: orbitSpin 22s linear infinite;
+  }
+
+  &--2 {
+    width: 75%; height: 75%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-color: $border;
+    animation: orbitSpinReverse 16s linear infinite;
+  }
+}
+
+// Core circle
+.why__core {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: $bg-core;
+  border: 1px solid $border-hi;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  z-index: 2;
+  animation: corePulse 4s ease-in-out infinite;
+
+  &-title {
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: 800;
+    color: $text-1;
+    line-height: 1;
+    margin-top: 6px;
+  }
+
+  &-sub {
+    font-family: $font-mono;
+    font-size: 9px;
+    color: $text-3;
+    letter-spacing: 0.05em;
+  }
+}
+
+// Stat nodes on the orbit ring
+.orbit-stat {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: $bg-card;
+  border: 1px solid $border-hi;
+  backdrop-filter: blur(10px);
+  z-index: 3;
+  white-space: nowrap;
+
+  &--top    { top: -22px;   left: 50%; transform: translateX(-50%); }
+  &--bottom { bottom: -22px; left: 50%; transform: translateX(-50%); }
+  &--left   { left: -28px;  top: 50%;  transform: translateY(-50%); }
+  &--right  { right: -28px; top: 50%;  transform: translateY(-50%); }
+
+  .os__num {
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: 800;
+    color: $cyan;
+    line-height: 1;
+  }
+
+  .os__label {
+    font-family: $font-mono;
+    font-size: 8.5px;
+    color: $text-3;
+    letter-spacing: 0.04em;
+  }
+}
+
+// ─────────────────────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────────────────────
+@media (max-width: 1024px) {
+  .why__container { padding: 0 28px; }
+
+  .why__body {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .why__center {
+    margin: 0 auto;
+    width: 240px; height: 240px;
+    order: -1; // center visual on top
+  }
+
+  .feat-card--left,
+  .feat-card--right {
+    animation-name: revealUp;
+    &:hover { transform: translateY(-3px); }
+  }
+
+  .why__stats {
+    grid-template-columns: repeat(3, 1fr);
+
+    .wstat:nth-child(3) { border-right: none; }
+    .wstat:nth-child(4) { border-top: 1px solid $border; }
+    .wstat:nth-child(5) { border-top: 1px solid $border; border-right: none; }
+  }
+}
+
+@media (max-width: 640px) {
+  .why { padding: 80px 0 0; }
+
+  .why__container { padding: 0 20px; }
+
+  .why__header { margin-bottom: 48px; }
+
+  .why__stats {
+    grid-template-columns: repeat(2, 1fr);
+
+    .wstat { border-bottom: 1px solid $border; }
+    .wstat:nth-child(even) { border-right: none; }
+    .wstat:nth-child(3) { border-right: 1px solid $border; }
+    .wstat:last-child { border-right: none; grid-column: 1 / -1; }
+  }
+
+  .why__center {
+    width: 210px; height: 210px;
+  }
+
+  .orbit-stat {
+    padding: 4px 8px;
+    .os__num  { font-size: 11px; }
+    .os__label { font-size: 7.5px; }
+  }
+
+  .why__core {
+    width: 120px; height: 120px;
+    &-title { font-size: 11px; }
+  }
+}
+
+// ─────────────────────────────────────────────
+// REDUCED MOTION
+// ─────────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .why__core { animation: none; }
+  .orbit--1 { transform: translate(-50%, -50%); }
+  .orbit--2 { transform: translate(-50%, -50%); }
+  .feat-card, .wstat { animation: none; opacity: 1; transform: none; }
+  * { transition-duration: 0.01ms !important; }
+}

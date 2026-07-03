@@ -1,0 +1,101 @@
+<!-- why-choose.component.html -->
+<section class="why">
+
+  <div class="why__orb why__orb--1"></div>
+  <div class="why__orb why__orb--2"></div>
+
+  <div class="why__container">
+
+    <!-- Header -->
+    <div class="why__header">
+      <span class="why__tag">
+        <span class="why__tag-dot"></span>
+        Why Choose KB ForTech
+      </span>
+      <h2 class="why__headline">
+        The Standard for
+        <span class="why__headline-accent">Digital Investigation</span>
+        in India
+      </h2>
+      <p class="why__sub">
+        Trusted by leading government agencies and enterprises, including the CBI, Enforcement Directorate (ED), Directorate of Revenue Intelligence (DRI), Income Tax Department, GST authorities, Indian Police, and BDO India. Our certified experts deliver legally defensible digital forensics, rapid data recovery, cyber investigations, and enterprise-grade security with complete confidentiality.
+      </p>
+    </div>
+
+    <!-- Main layout: features left + center panel + features right -->
+    <div class="why__body">
+
+      <!-- Left features -->
+      <div class="why__features why__features--left">
+        <div class="feat-card feat-card--left"
+             *ngFor="let f of featuresLeft; let i = index"
+             [style.transition-delay]="(i * 0.1) + 's'">
+          <div class="feat-card__content">
+            <span class="feat-card__title">{{ f.title }}</span>
+            <span class="feat-card__desc">{{ f.desc }}</span>
+          </div>
+          <div class="feat-card__icon" [class]="'feat-card__icon--' + f.color">
+            <svg [attr.viewBox]="f.viewBox" width="18" height="18" fill="none"
+                 stroke="currentColor" stroke-width="2.2">
+              <path [attr.d]="f.path"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center shield -->
+      <div class="why__center">
+        <!-- Orbit rings -->
+        <div class="orbit orbit--1"></div>
+        <div class="orbit orbit--2"></div>
+        <!-- Core -->
+        <div class="why__core">
+          <svg width="38" height="38" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="#00D4FF" stroke-width="1.5" fill="none"/>
+            <path d="M16 7L24 12V20L16 25L8 20V12L16 7Z" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.4)" stroke-width="1"/>
+            <circle cx="16" cy="16" r="3.5" fill="#00D4FF"/>
+          </svg>
+          <span class="why__core-title">KB ForTech</span>
+          <span class="why__core-sub">Certified & Trusted</span>
+          <!-- Stat nodes on ring -->
+          <div class="orbit-stat orbit-stat--top">
+            <span class="os__num">500+</span>
+            <span class="os__label">Cases</span>
+          </div>
+          <div class="orbit-stat orbit-stat--right">
+            <span class="os__num">98%</span>
+            <span class="os__label">Recovery</span>
+          </div>
+          <div class="orbit-stat orbit-stat--bottom">
+            <span class="os__num">5+</span>
+            <span class="os__label">Years</span>
+          </div>
+          <div class="orbit-stat orbit-stat--left">
+            <span class="os__num">24×7</span>
+            <span class="os__label">Support</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right features -->
+      <div class="why__features why__features--right">
+        <div class="feat-card feat-card--right"
+             *ngFor="let f of featuresRight; let i = index"
+             [style.transition-delay]="(i * 0.1 + 0.3) + 's'">
+          <div class="feat-card__icon" [class]="'feat-card__icon--' + f.color">
+            <svg [attr.viewBox]="f.viewBox" width="18" height="18" fill="none"
+                 stroke="currentColor" stroke-width="2.2">
+              <path [attr.d]="f.path"/>
+            </svg>
+          </div>
+          <div class="feat-card__content">
+            <span class="feat-card__title">{{ f.title }}</span>
+            <span class="feat-card__desc">{{ f.desc }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

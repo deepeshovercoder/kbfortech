@@ -1,0 +1,204 @@
+<!-- services-page.component.html -->
+
+<!-- ── HERO -->
+<section class="svc-hero">
+  <div class="svc-hero__grid"></div>
+  <div class="svc-hero__orb svc-hero__orb--1"></div>
+  <div class="svc-hero__orb svc-hero__orb--2"></div>
+  <div class="svc-hero__container">
+    <span class="svc-tag">
+      <span class="svc-tag__dot"></span>
+      Our Services
+    </span>
+    <h1 class="svc-hero__headline">
+      Comprehensive Forensics &
+      <span class="svc-hero__accent">Cyber Security Solutions</span>
+    </h1>
+    <p class="svc-hero__sub">
+      End-to-end digital investigation, data recovery, law enforcement support
+      and enterprise risk management — delivered with court-admissible precision.
+    </p>
+    <div class="svc-hero__pills">
+      <span *ngFor="let p of heroPills" class="svc-hero__pill">{{ p }}</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 1: Digital & Cyber Forensics -->
+<section class="svc-section svc-section--dark" id="digital-forensics">
+  <div class="svc-section__orb svc-section__orb--cyan"></div>
+  <div class="svc-section__container">
+
+    <div class="svc-section__header">
+      <div class="svc-section__label svc-section__label--cyan">01</div>
+      <div>
+        <h2 class="svc-section__title">Digital & Cyber Forensics</h2>
+        <p class="svc-section__desc">
+          Forensically sound acquisition, preservation and analysis of digital
+          evidence from every platform — court-admissible, chain-of-custody documented.
+        </p>
+      </div>
+    </div>
+
+    <div class="svc-items">
+      <div class="svc-item" *ngFor="let s of forensicsServices">
+        <div class="svc-item__icon svc-item__icon--cyan">
+          <svg [attr.viewBox]="s.viewBox" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="s.path"/>
+          </svg>
+        </div>
+        <div class="svc-item__body">
+          <span class="svc-item__name">{{ s.name }}</span>
+          <span class="svc-item__desc">{{ s.desc }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 2: Data Recovery -->
+<section class="svc-section svc-section--mid" id="data-recovery">
+  <div class="svc-section__orb svc-section__orb--amber"></div>
+  <div class="svc-section__container">
+
+    <div class="svc-section__header">
+      <div class="svc-section__label svc-section__label--amber">02</div>
+      <div>
+        <h2 class="svc-section__title">Data Recovery</h2>
+        <p class="svc-section__desc">
+          Industry-leading recovery from physically damaged, corrupted, formatted
+          and encrypted storage — 98% success rate across all media types.
+        </p>
+      </div>
+    </div>
+
+    <div class="svc-items">
+      <div class="svc-item" *ngFor="let s of recoveryServices">
+        <div class="svc-item__icon svc-item__icon--amber">
+          <svg [attr.viewBox]="s.viewBox" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="s.path"/>
+          </svg>
+        </div>
+        <div class="svc-item__body">
+          <span class="svc-item__name">{{ s.name }}</span>
+          <span class="svc-item__desc">{{ s.desc }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 3: LEAs Support & Cyber Investigation -->
+<section class="svc-section svc-section--dark" id="leas-support">
+  <div class="svc-section__orb svc-section__orb--cyan"></div>
+  <div class="svc-section__container">
+
+    <div class="svc-section__header">
+      <div class="svc-section__label svc-section__label--cyan">03</div>
+      <div>
+        <h2 class="svc-section__title">LEAs Support & Cyber Investigation</h2>
+        <p class="svc-section__desc">
+          Specialized support for law enforcement agencies, central investigating
+          bodies and government authorities — empanelled with CBI, ITD, ED and Indian Police.
+        </p>
+      </div>
+    </div>
+
+    <div class="svc-items">
+      <div class="svc-item" *ngFor="let s of leasServices">
+        <div class="svc-item__icon svc-item__icon--cyan">
+          <svg [attr.viewBox]="s.viewBox" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="s.path"/>
+          </svg>
+        </div>
+        <div class="svc-item__body">
+          <span class="svc-item__name">{{ s.name }}</span>
+          <span class="svc-item__desc">{{ s.desc }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 4: Corporate, Cyber Security & Risk -->
+<section class="svc-section svc-section--mid" id="corporate">
+  <div class="svc-section__orb svc-section__orb--green"></div>
+  <div class="svc-section__container">
+
+    <div class="svc-section__header">
+      <div class="svc-section__label svc-section__label--green">04</div>
+      <div>
+        <h2 class="svc-section__title">Corporate Services, Cyber Security & Risk</h2>
+        <p class="svc-section__desc">
+          From VAPT and incident response to enterprise risk management and GRC
+          consulting — securing your organization end-to-end.
+        </p>
+      </div>
+    </div>
+
+    <div class="svc-items">
+      <div class="svc-item" *ngFor="let s of corporateServices">
+        <div class="svc-item__icon svc-item__icon--green">
+          <svg [attr.viewBox]="s.viewBox" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path [attr.d]="s.path"/>
+          </svg>
+        </div>
+        <div class="svc-item__body">
+          <span class="svc-item__name">{{ s.name }}</span>
+          <span class="svc-item__desc">{{ s.desc }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA -->
+<section class="svc-cta">
+  <div class="svc-cta__grid"></div>
+  <div class="svc-cta__scan"></div>
+  <div class="svc-cta__orb svc-cta__orb--1"></div>
+
+  <div class="svc-cta__container">
+    <span class="svc-tag">
+      <span class="svc-tag__dot"></span>
+      Get Started
+    </span>
+    <h2 class="svc-cta__headline">
+      Need Forensics, Data Recovery
+      <span class="svc-cta__accent">or Cyber Investigation?</span>
+    </h2>
+    <p class="svc-cta__body">
+      Our certified experts are available 24×7 for urgent cyber incidents,
+      data recovery emergencies and forensic investigations.
+    </p>
+    <div class="svc-cta__btns">
+      <a routerLink="/contact" class="svc-btn svc-btn--primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Talk to an Expert
+      </a>
+      <a routerLink="/about" class="svc-btn svc-btn--outline">
+        About KB ForTech
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="svc-cta__trust">
+      <span>CBI Empanelled</span>
+      <span class="sep">·</span>
+      <span>ISO 27001</span>
+      <span class="sep">·</span>
+      <span>100% Confidential</span>
+      <span class="sep">·</span>
+      <span>24×7 Response</span>
+      <span class="sep">·</span>
+      <span>MSME Certified</span>
+    </div>
+  </div>
+</section>

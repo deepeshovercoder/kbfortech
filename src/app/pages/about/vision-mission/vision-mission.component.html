@@ -1,0 +1,89 @@
+<section class="vision">
+
+  <div class="vision__orb vision__orb--1"></div>
+  <div class="vision__orb vision__orb--2"></div>
+
+  <div class="vision__container">
+
+    <div class="vision__header">
+      <span class="vision__tag">
+        <span class="vision__tag-dot"></span>
+        Our Purpose
+      </span>
+      <h2 class="vision__headline">
+        Driven by Innovation.
+        <span class="vision__headline-accent">Committed to Justice.</span>
+      </h2>
+      <p class="vision__sub">
+        We strengthen digital trust by delivering forensic investigations,
+        cyber security and risk advisory services that help organizations,
+        courts and law enforcement act with confidence.
+      </p>
+    </div>
+
+    <div class="vision__grid">
+
+      <!-- Vision card -->
+      <div class="vm-card">
+        <div class="vm-card__top">
+          <div class="vm-card__icon vm-card__icon--cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <span class="vm-card__tag">VISION</span>
+        </div>
+        <h3 class="vm-card__title">Our Vision</h3>
+        <p class="vm-card__desc">
+          To become India's most trusted Digital Forensics and Cyber Investigation
+          firm — empowering businesses, government agencies, law enforcement and
+          judicial institutions with reliable evidence and technology-driven
+          investigative excellence.
+        </p>
+        <div class="vm-card__footer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2.5">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span>Where we're headed</span>
+        </div>
+      </div>
+
+      <!-- Mission card -->
+      <div class="vm-card">
+        <div class="vm-card__top">
+          <div class="vm-card__icon vm-card__icon--amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <span class="vm-card__tag vm-card__tag--amber">MISSION</span>
+        </div>
+        <h3 class="vm-card__title">Our Mission</h3>
+        <p class="vm-card__desc">
+          To deliver accurate, ethical and legally defensible digital forensics,
+          data recovery, cyber crime investigation, financial forensics, cyber
+          security and risk management — through continuous innovation,
+          specialized expertise and uncompromising integrity.
+        </p>
+        <div class="vm-card__footer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2.5">
+            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <span>How we operate</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Core values strip -->
+    <div class="vision__values">
+      <div class="vval" *ngFor="let v of values">
+        <span class="vval__label">{{ v }}</span>
+      </div>
+    </div>
+
+  </div>
+</section>

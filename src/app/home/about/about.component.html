@@ -1,0 +1,113 @@
+<!-- about.component.html -->
+<section class="about">
+
+  <div class="about__orb about__orb--1"></div>
+  <div class="about__orb about__orb--2"></div>
+
+  <div class="about__container">
+
+    <!-- ── LEFT: Evidence Chain Panel -->
+    <div class="about__visual">
+
+
+      <!-- ISO badge -->
+      <div class="about__badge">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="#00D4FF" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="3.5" fill="#00D4FF" opacity="0.9"/>
+        </svg>
+        <div>
+          <span class="badge__title">ISO 27001</span>
+          <span class="badge__sub">Certified Firm</span>
+        </div>
+      </div>
+
+      <div class="evidence-chain">
+
+        <div class="chain__header">
+          <span class="chain__header-live">
+            <span class="chain__live-dot"></span>
+            LIVE
+          </span>
+          <span class="chain__header-label">Chain of Custody Log</span>
+          <span class="chain__header-id">REF: KBF-2024-0091</span>
+        </div>
+
+        <div class="chain__entries">
+          <div class="chain__entry" *ngFor="let entry of chainEntries; let i = index"
+               [style.transition-delay]="(i * 0.15) + 's'">
+            <div class="chain__track">
+              <div class="chain__node" [class]="'chain__node--' + entry.color">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5">
+                  <path [attr.d]="entry.icon"/>
+                </svg>
+              </div>
+              <div class="chain__line" *ngIf="!entry.last"></div>
+            </div>
+            <div class="chain__body">
+              <div class="chain__row">
+                <span class="chain__name">{{ entry.name }}</span>
+                <span class="chain__badge" [class]="'chain__badge--' + entry.color">
+                  {{ entry.tag }}
+                </span>
+              </div>
+              <p class="chain__desc">{{ entry.desc }}</p>
+              <span class="chain__hash">{{ entry.hash }} · <span class="chain__ok">VERIFIED ✓</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chain__footer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>Court-admissible methodology · ISO/IEC 27037</span>
+        </div>
+      </div>
+
+      <!-- 4 differentiators -->
+      <div class="about__differs">
+        <div class="differ" *ngFor="let d of differentiators">
+          <div class="differ__icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none"
+                 stroke="currentColor" stroke-width="2.2">
+              <path [attr.d]="d.icon"/>
+            </svg>
+          </div>
+          <div>
+            <span class="differ__title">{{ d.title }}</span>
+            <span class="differ__desc">{{ d.desc }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── RIGHT: Content -->
+    <div class="about__content">
+
+      <span class="about__tag">
+        <span class="about__tag-dot"></span>
+        About KB ForTech LLP
+      </span>
+
+      <h2 class="about__headline">
+        India's Trusted Authority in
+        <span class="about__headline-accent">Digital Forensics</span>
+        & Cyber Investigation
+      </h2>
+
+      <p class="about__body">
+        KB ForTech LLP is a specialized Digital Forensics, Cyber Investigation, Data Recovery, and Risk Advisory firm helping organizations, government agencies, financial institutions, legal professionals, and enterprises recover critical digital evidence, investigate cyber incidents, combat financial fraud, and strengthen enterprise security through technically sound and legally defensible solutions.
+      </p>
+
+      <p class="about__body">
+        Our experts have supported investigations and forensic engagements for prestigious organizations including the <strong>Central Bureau of Investigation (CBI), Enforcement Directorate (ED), Directorate of Revenue Intelligence (DRI), Income Tax Department, GST authorities, Indian Police</strong>, and leading global consulting firm <strong>BDO India</strong>, delivering forensic reports and expert findings that meet the highest legal and investigative standards.
+      </p>
+
+
+    </div>
+  </div>
+
+</section>
